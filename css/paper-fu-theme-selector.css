@@ -1,0 +1,207 @@
+/* ============================================
+   PAPER-FU THEME SELECTOR
+   Elegant dropdown for theme switching
+   ============================================ */
+
+.pf-theme-selector {
+    position: relative;
+    z-index: 1000;
+}
+
+.pf-theme-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--pf-surface-1);
+    border: 1px solid var(--pf-border-medium);
+    border-radius: var(--pf-radius-md);
+    color: var(--pf-text-primary);
+    font-family: var(--pf-font-primary);
+    font-size: var(--pf-font-size-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--pf-transition-base);
+    box-shadow: var(--pf-shadow-sm);
+    user-select: none;
+}
+
+.pf-theme-trigger:hover {
+    background: var(--pf-surface-2);
+    border-color: var(--pf-accent-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--pf-shadow-md);
+}
+
+.pf-theme-trigger.active {
+    border-color: var(--pf-accent-primary);
+    box-shadow: var(--pf-shadow-md);
+}
+
+.pf-theme-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.pf-theme-label {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.pf-theme-arrow {
+    font-size: 0.7rem;
+    margin-left: 0.25rem;
+    transition: transform var(--pf-transition-base);
+}
+
+.pf-theme-trigger.active .pf-theme-arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.pf-theme-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 320px;
+    background: var(--pf-surface-1);
+    border: 1px solid var(--pf-border-medium);
+    border-radius: var(--pf-radius-lg);
+    box-shadow: var(--pf-shadow-xl);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    z-index: 1001;
+}
+
+.pf-theme-dropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Theme Options */
+.pf-theme-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--pf-border-subtle);
+    color: var(--pf-text-primary);
+    font-family: var(--pf-font-primary);
+    text-align: left;
+    cursor: pointer;
+    transition: all var(--pf-transition-fast);
+    position: relative;
+}
+
+.pf-theme-option:last-child {
+    border-bottom: none;
+}
+
+.pf-theme-option:hover {
+    background: var(--pf-surface-2);
+}
+
+.pf-theme-option.active {
+    background: var(--pf-accent-primary-alpha);
+}
+
+.pf-theme-option.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--pf-accent-primary);
+}
+
+/* Color Preview */
+.pf-theme-preview {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.pf-theme-color {
+    width: 20px;
+    height: 20px;
+    border-radius: var(--pf-radius-sm);
+    border: 1px solid var(--pf-border-subtle);
+    box-shadow: var(--pf-shadow-sm);
+    transition: transform var(--pf-transition-fast);
+}
+
+.pf-theme-option:hover .pf-theme-color {
+    transform: scale(1.1);
+}
+
+/* Theme Info */
+.pf-theme-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.pf-theme-name {
+    font-weight: 600;
+    font-size: var(--pf-font-size-base);
+    margin-bottom: 0.25rem;
+    color: var(--pf-text-primary);
+}
+
+.pf-theme-description {
+    font-size: var(--pf-font-size-xs);
+    color: var(--pf-text-tertiary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Active Check Mark */
+.pf-theme-check {
+    color: var(--pf-accent-primary);
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    opacity: 0;
+    transition: opacity var(--pf-transition-fast);
+}
+
+.pf-theme-option.active .pf-theme-check {
+    opacity: 1;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .pf-theme-dropdown {
+        right: 0;
+        left: auto;
+        min-width: 280px;
+    }
+    
+    .pf-theme-trigger {
+        padding: 0.625rem 1rem;
+        font-size: var(--pf-font-size-xs);
+    }
+    
+    .pf-theme-label {
+        display: none;
+    }
+    
+    .pf-theme-option {
+        padding: 0.875rem 1rem;
+    }
+}
+
+/* Accessibility */
+.pf-theme-trigger:focus-visible,
+.pf-theme-option:focus-visible {
+    outline: 2px solid var(--pf-accent-primary);
+    outline-offset: 2px;
+}

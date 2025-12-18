@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paper-Fu: A flat, minimalistic, layered, and softly shaded design methodology defined by obsessive micro-detail intentionality.">
+  <title>Paper-Fu - The Complete Manifesto</title>
+  
+  <!-- Core Framework -->
+  <link rel="stylesheet" href="css/paper-fu-core.css">
+  <link rel="stylesheet" href="css/paper-fu-navigation.css">
+  <link rel="stylesheet" href="css/paper-fu-stacked-paper.css">
+  <link rel="stylesheet" href="css/paper-fu-theme-selector.css">
+  
+  <!-- Theme (dynamically loaded by JS) -->
+  <link id="theme-stylesheet" rel="stylesheet" href="css/paper-fu-theme-light.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+  
+  <style>
+    /* Custom scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--pf-surface-secondary);
+      border-radius: var(--pf-radius-sm);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--pf-accent-primary);
+      border-radius: var(--pf-radius-sm);
+      border: 2px solid var(--pf-surface-secondary);
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--pf-accent-secondary);
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Navigation with Prominent Theme Selector -->
+  <nav class="pf-nav" style="position: sticky; top: 0; z-index: var(--pf-z-sticky);">
+    <div class="pf-nav-container">
+      <div class="pf-nav-content">
+        <a href="#" class="pf-nav-brand">
+          <span class="pf-nav-brand-icon">🥋</span>
+          <span>Paper-Fu Manifesto</span>
+        </a>
+        
+        <div class="pf-nav-links">
+          <a href="#manifesto" class="pf-nav-link">Manifesto</a>
+          <a href="#stacking" class="pf-nav-link">Paper Stacking</a>
+          <a href="#elements" class="pf-nav-link">All Elements</a>
+          <a href="#forms" class="pf-nav-link">Forms</a>
+        </div>
+        
+        <div class="pf-nav-actions">
+          <!-- Theme Selector Dropdown -->
+          <div data-pf-theme-selector></div>
+          
+          <!-- Fallback Theme Buttons (visible if JS fails) -->
+          <div class="pf-flex" style="gap: var(--pf-space-xs); flex-wrap: wrap;">
+            <button class="pf-button pf-button-sm pf-button-secondary" data-theme-switcher data-theme="light" title="Light Theme">☀️</button>
+            <button class="pf-button pf-button-sm pf-button-secondary" data-theme-switcher data-theme="dark" title="Dark Theme">🌙</button>
+            <button class="pf-button pf-button-sm pf-button-secondary" data-theme-switcher data-theme="zen-garden" title="Zen Garden">🎋</button>
+            <button class="pf-button pf-button-sm pf-button-secondary" data-theme-switcher data-theme="autumn-cabin" title="Autumn Cabin">🍂</button>
+            <button class="pf-button pf-button-sm pf-button-secondary" data-theme-switcher data-theme="neon-nights" title="Neon Nights">🌃</button>
+            <button class="pf-button pf-button-sm pf-button-secondary" data-theme-switcher data-theme="true-dark" title="True Dark">🎬</button>
+          </div>
+        </div>
+        
+        <button class="pf-nav-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pf-section" style="padding-top: var(--pf-space-4xl); padding-bottom: var(--pf-space-4xl); background: var(--pf-bg-secondary);">
+    <div class="pf-container">
+      <div class="pf-panel pf-panel-hero">
+        <div class="pf-tape pf-tape-top-center"></div>
+        
+        <h1 style="font-size: var(--pf-font-size-5xl); margin-bottom: var(--pf-space-lg); line-height: 1.2;">
+          Paper-Fu
+        </h1>
+        
+        <p style="font-size: var(--pf-font-size-2xl); color: var(--pf-text-secondary); max-width: 900px; margin: 0 auto var(--pf-space-md); line-height: 1.4;">
+          A flat, minimalistic, layered, and softly shaded design methodology
+        </p>
+        
+        <p style="font-size: var(--pf-font-size-xl); color: var(--pf-text-tertiary); max-width: 700px; margin: 0 auto var(--pf-space-xl); line-height: 1.5;">
+          Defined by obsessive micro-detail intentionality
+        </p>
+        
+        <div class="pf-flex-center" style="gap: var(--pf-space-md); flex-wrap: wrap;">
+          <span class="pf-badge pf-badge-primary" style="font-size: var(--pf-font-size-lg); padding: var(--pf-space-md) var(--pf-space-xl);">
+            📄 Layered Design
+          </span>
+          <span class="pf-badge pf-badge-secondary" style="font-size: var(--pf-font-size-lg); padding: var(--pf-space-md) var(--pf-space-xl);">
+            🎨 Soft Shadows
+          </span>
+          <span class="pf-badge pf-badge-success" style="font-size: var(--pf-font-size-lg); padding: var(--pf-space-md) var(--pf-space-xl);">
+            ✨ Micro-Details
+          </span>
+        </div>
+        
+        <div class="pf-sticky-note pf-sticky-note-yellow" style="position: absolute; bottom: -20px; right: 40px; max-width: 250px;">
+          👆 Use the theme selector in the navigation to explore all 6 themes!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE MANIFESTO -->
+  <section id="manifesto" class="pf-section">
+    <div class="pf-container">
+      <h2 class="pf-text-center" style="margin-bottom: var(--pf-space-2xl); font-size: var(--pf-font-size-4xl);">
+        📜 The Paper-Fu Manifesto
+      </h2>
+      
+      <div class="pf-panel" style="max-width: 900px; margin: 0 auto var(--pf-space-3xl);">
+        <h3 style="margin-bottom: var(--pf-space-lg);">What is Paper-Fu?</h3>
+        
+        <p style="font-size: var(--pf-font-size-lg); line-height: 1.8; margin-bottom: var(--pf-space-lg);">
+          Paper-Fu is not just a design system—it's a <strong>philosophy</strong>, a <strong>methodology</strong>, 
+          and a <strong>way of thinking</strong> about digital interfaces. Born from the observation that the most 
+          elegant designs often mimic the physical world, Paper-Fu takes inspiration from the simple act of 
+          stacking paper on a desk.
+        </p>
+        
+        <blockquote style="border-left: 4px solid var(--pf-accent-primary); padding-left: var(--pf-space-lg); margin: var(--pf-space-xl) 0; font-style: italic; color: var(--pf-text-secondary);">
+          "In the digital realm, we've lost touch with the tactile. Paper-Fu brings back the human element—
+          the slight imperfection, the gentle shadow, the layered depth that makes design feel <em>real</em>."
+        </blockquote>
+        
+        <h3 style="margin-top: var(--pf-space-2xl); margin-bottom: var(--pf-space-lg);">Core Principles</h3>
+        
+        <h4 style="margin-top: var(--pf-space-xl); margin-bottom: var(--pf-space-md);">1. Layered Hierarchy</h4>
+        <p style="line-height: 1.8; margin-bottom: var(--pf-space-lg);">
+          Like physical paper stacked on a desk, digital elements should exist in clear layers. Each layer 
+          has its purpose, its depth, its shadow. The z-axis is not just a technical specification—it's a 
+          fundamental design tool. We use an 8-level z-index system that creates natural visual hierarchy 
+          without overwhelming the user.
+        </p>
+        
+        <h4 style="margin-top: var(--pf-space-xl); margin-bottom: var(--pf-space-md);">2. Soft, Realistic Shadows</h4>
+        <p style="line-height: 1.8; margin-bottom: var(--pf-space-lg);">
+          Shadows in Paper-Fu are never harsh. They mimic natural light falling on paper surfaces—soft, 
+          diffused, and subtle. We use a 5-level shadow system where each level represents a different 
+          elevation. Shadows are not decorative; they communicate depth and importance.
+        </p>
+        
+        <h4 style="margin-top: var(--pf-space-xl); margin-bottom: var(--pf-space-md);">3. Obsessive Micro-Details</h4>
+        <p style="line-height: 1.8; margin-bottom: var(--pf-space-lg);">
+          The magic is in the details. Paper-Fu embraces intentional imperfection—tape effects that look 
+          hand-placed, sticky notes with slight rotations, paper textures that catch the light. These 
+          micro-details transform a flat interface into something that feels <em>crafted</em>, something 
+          that invites interaction.
+        </p>
+        
+        <h4 style="margin-top: var(--pf-space-xl); margin-bottom: var(--pf-space-md);">4. Minimalism with Purpose</h4>
+        <p style="line-height: 1.8; margin-bottom: var(--pf-space-lg);">
+          Every element serves a purpose. We don't add complexity for its own sake. The flat, minimalistic 
+          approach ensures that content remains king, while the layering and shadows provide just enough 
+          visual interest to guide the eye and create delight.
+        </p>
+        
+        <h3 style="margin-top: var(--pf-space-2xl); margin-bottom: var(--pf-space-lg);">The Philosophy</h3>
+        
+        <p style="line-height: 1.8; margin-bottom: var(--pf-space-lg);">
+          Paper-Fu rejects the extremes. It's not skeuomorphic—we don't pretend pixels are paper. But it's 
+          also not brutally flat—we acknowledge that depth and shadow help users understand interfaces. 
+          Paper-Fu finds the middle path: <strong>digital design that respects physical intuition</strong>.
+        </p>
+        
+        <p style="line-height: 1.8; margin-bottom: var(--pf-space-lg);">
+          When you use Paper-Fu, you're not just applying a theme. You're adopting a mindset that values:
+        </p>
+        
+        <ul style="line-height: 2; margin-left: var(--pf-space-xl); margin-bottom: var(--pf-space-lg);">
+          <li><strong>Clarity</strong> over cleverness</li>
+          <li><strong>Depth</strong> over decoration</li>
+          <li><strong>Intention</strong> over accident</li>
+          <li><strong>Craft</strong> over convenience</li>
+          <li><strong>Humanity</strong> over perfection</li>
+        </ul>
+        
+        <h3 style="margin-top: var(--pf-space-2xl); margin-bottom: var(--pf-space-lg);">Use Cases</h3>
+        
+        <p style="line-height: 1.8; margin-bottom: var(--pf-space-md);">
+          Paper-Fu excels in:
+        </p>
+        
+        <ul style="line-height: 2; margin-left: var(--pf-space-xl); margin-bottom: var(--pf-space-lg);">
+          <li><strong>Content-heavy applications</strong> where hierarchy matters</li>
+          <li><strong>Creative portfolios</strong> that need personality without distraction</li>
+          <li><strong>Documentation sites</strong> where readability is paramount</li>
+          <li><strong>Dashboard interfaces</strong> with multiple information layers</li>
+          <li><strong>Note-taking apps</strong> that benefit from the paper metaphor</li>
+          <li><strong>Educational platforms</strong> where clarity aids learning</li>
+        </ul>
+        
+        <div class="pf-card" style="background: var(--pf-accent-primary); color: white; margin-top: var(--pf-space-2xl); padding: var(--pf-space-xl);">
+          <h4 style="margin-bottom: var(--pf-space-md); color: white;">The Paper-Fu Promise</h4>
+          <p style="line-height: 1.8; margin: 0; color: rgba(255, 255, 255, 0.95);">
+            When you build with Paper-Fu, you're creating interfaces that feel <strong>familiar yet fresh</strong>, 
+            <strong>simple yet sophisticated</strong>, <strong>minimal yet meaningful</strong>. You're not just 
+            designing—you're crafting experiences that respect both the digital medium and human intuition.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Paper Stacking - THE SIGNATURE EFFECT -->
+  <section id="stacking" class="pf-section" style="background: var(--pf-bg-secondary);">
+    <div class="pf-container">
+      <h2 class="pf-text-center" style="margin-bottom: var(--pf-space-lg); font-size: var(--pf-font-size-4xl);">
+        📚 Paper Stacking - The Signature Effect
+      </h2>
+      
+      <p class="pf-text-center" style="color: var(--pf-text-secondary); max-width: 800px; margin: 0 auto var(--pf-space-3xl); font-size: var(--pf-font-size-lg); line-height: 1.8;">
+        This is what Paper-Fu is named after: literal stacked paper with askew layers. 
+        Only the top sheet shows content—the bottom sheets provide depth and dimension.
+        <strong>Hover to interact!</strong>
+      </p>
+      
+      <div class="pf-paper-stack">
+        <div class="pf-paper-stack-container">
+          <div class="pf-paper-sheet">
+            <div class="pf-paper-content">
+              <div class="pf-paper-title">Bottom Layer</div>
+              <div class="pf-paper-text">Hidden content</div>
+            </div>
+          </div>
+          
+          <div class="pf-paper-sheet">
+            <div class="pf-paper-content">
+              <div class="pf-paper-title">Middle Layer</div>
+              <div class="pf-paper-text">Hidden content</div>
+            </div>
+          </div>
+          
+          <div class="pf-paper-sheet">
+            <div class="pf-paper-content">
+              <div class="pf-paper-title">🥋 The Paper-Fu Philosophy</div>
+              <div class="pf-paper-text">
+                The stacked paper effect creates natural depth through physical positioning. 
+                The askew angles add an organic, human touch to the design. 
+                This isn't just decoration—it's a fundamental design principle that makes 
+                interfaces feel tangible and real.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="pf-text-center" style="margin-top: var(--pf-space-3xl);">
+        <div class="pf-badge pf-badge-primary" style="font-size: var(--pf-font-size-lg); padding: var(--pf-space-md) var(--pf-space-xl);">
+          💡 Use the Layer Depth slider below to adjust shadow intensity
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Layer Depth Controller -->
+  <section class="pf-section">
+    <div class="pf-container">
+      <div class="pf-panel">
+        <h2 class="pf-text-center" style="margin-bottom: var(--pf-space-lg); font-size: var(--pf-font-size-3xl);">
+          🎚️ Interactive Layer Depth Control
+        </h2>
+        
+        <p class="pf-text-center" style="color: var(--pf-text-secondary); margin-bottom: var(--pf-space-2xl); font-size: var(--pf-font-size-lg);">
+          Adjust shadow intensity in real-time—affects all layered elements including the paper stack above
+        </p>
+        
+        <div style="display: flex; flex-direction: column; gap: var(--pf-space-xl); max-width: 600px; margin: 0 auto;">
+          <div style="display: flex; align-items: center; gap: var(--pf-space-md);">
+            <span style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary); min-width: 40px;">0.5x</span>
+            <input 
+              type="range" 
+              data-layer-slider 
+              min="0.5"
+              max="2.0"
+              step="0.1"
+              value="1.0"
+              style="flex: 1;"
+            />
+            <span style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary); min-width: 40px; text-align: right;">2.0x</span>
+          </div>
+          
+          <div class="pf-flex-center" style="gap: var(--pf-space-md);">
+            <button class="pf-button pf-button-secondary" data-layer-decrease>
+              ➖ Decrease
+            </button>
+            
+            <div class="pf-text-center">
+              <div style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary);">Current Depth</div>
+              <strong style="font-size: var(--pf-font-size-3xl); color: var(--pf-accent-primary);" data-layer-value>1.0</strong>
+              <span style="font-size: var(--pf-font-size-lg); color: var(--pf-text-secondary);">x</span>
+            </div>
+            
+            <button class="pf-button pf-button-secondary" data-layer-increase>
+              ➕ Increase
+            </button>
+          </div>
+          
+          <div class="pf-text-center">
+            <button class="pf-button pf-button-primary" data-layer-reset>
+              🔄 Reset to 1.0x
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPLETE ELEMENT SHOWCASE -->
+  <section id="elements" class="pf-section" style="background: var(--pf-bg-secondary);">
+    <div class="pf-container">
+      <h2 class="pf-text-center" style="margin-bottom: var(--pf-space-md); font-size: var(--pf-font-size-4xl);">
+        🎨 Complete Element Showcase
+      </h2>
+      
+      <p class="pf-text-center" style="color: var(--pf-text-secondary); margin-bottom: var(--pf-space-3xl); font-size: var(--pf-font-size-lg);">
+        Every possible HTML element styled with Paper-Fu—switch themes to see how they adapt
+      </p>
+
+      <!-- Typography -->
+      <div class="pf-panel" style="margin-bottom: var(--pf-space-3xl);">
+        <h3 style="margin-bottom: var(--pf-space-xl);">Typography</h3>
+        
+        <h1>Heading 1 - The largest heading</h1>
+        <h2>Heading 2 - Major section heading</h2>
+        <h3>Heading 3 - Subsection heading</h3>
+        <h4>Heading 4 - Minor heading</h4>
+        <h5>Heading 5 - Small heading</h5>
+        <h6>Heading 6 - Smallest heading</h6>
+        
+        <p style="margin-top: var(--pf-space-xl);">
+          This is a regular paragraph with <strong>bold text</strong>, <em>italic text</em>, 
+          <u>underlined text</u>, <mark>highlighted text</mark>, <del>deleted text</del>, 
+          <ins>inserted text</ins>, <small>small text</small>, <sup>superscript</sup>, 
+          <sub>subscript</sub>, and <code>inline code</code>.
+        </p>
+        
+        <p>
+          Here's a <a href="#">regular link</a> and here's an <a href="#" style="text-decoration: underline;">underlined link</a>.
+        </p>
+        
+        <blockquote style="border-left: 4px solid var(--pf-accent-primary); padding-left: var(--pf-space-lg); margin: var(--pf-space-xl) 0; font-style: italic;">
+          This is a blockquote. It's used for quotations and stands out from regular text.
+        </blockquote>
+        
+        <pre style="background: var(--pf-surface-secondary); padding: var(--pf-space-lg); border-radius: var(--pf-radius-md); overflow-x: auto;"><code>// This is preformatted code
+function paperFu() {
+  return "Obsessive micro-detail intentionality";
+}</code></pre>
+      </div>
+
+      <!-- Lists -->
+      <div class="pf-panel" style="margin-bottom: var(--pf-space-3xl);">
+        <h3 style="margin-bottom: var(--pf-space-xl);">Lists</h3>
+        
+        <div class="pf-grid pf-grid-3">
+          <div>
+            <h4>Unordered List</h4>
+            <ul>
+              <li>First item</li>
+              <li>Second item</li>
+              <li>Third item
+                <ul>
+                  <li>Nested item 1</li>
+                  <li>Nested item 2</li>
+                </ul>
+              </li>
+              <li>Fourth item</li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4>Ordered List</h4>
+            <ol>
+              <li>First step</li>
+              <li>Second step</li>
+              <li>Third step
+                <ol>
+                  <li>Sub-step A</li>
+                  <li>Sub-step B</li>
+                </ol>
+              </li>
+              <li>Fourth step</li>
+            </ol>
+          </div>
+          
+          <div>
+            <h4>Definition List</h4>
+            <dl>
+              <dt><strong>Paper-Fu</strong></dt>
+              <dd>A design methodology</dd>
+              <dt><strong>Layering</strong></dt>
+              <dd>Creating depth through z-index</dd>
+              <dt><strong>Shadows</strong></dt>
+              <dd>Soft, realistic depth cues</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buttons -->
+      <div class="pf-panel" style="margin-bottom: var(--pf-space-3xl);">
+        <h3 style="margin-bottom: var(--pf-space-xl);">Buttons</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: var(--pf-space-lg);">
+          <div>
+            <h4 style="margin-bottom: var(--pf-space-md);">Button Variants</h4>
+            <div class="pf-flex" style="gap: var(--pf-space-sm); flex-wrap: wrap;">
+              <button class="pf-button pf-button-primary">Primary Button</button>
+              <button class="pf-button pf-button-secondary">Secondary Button</button>
+              <button class="pf-button pf-button-ghost">Ghost Button</button>
+              <button class="pf-button pf-button-primary" disabled>Disabled Button</button>
+            </div>
+          </div>
+          
+          <div>
+            <h4 style="margin-bottom: var(--pf-space-md);">Button Sizes</h4>
+            <div class="pf-flex" style="gap: var(--pf-space-sm); flex-wrap: wrap; align-items: center;">
+              <button class="pf-button pf-button-primary pf-button-sm">Small</button>
+              <button class="pf-button pf-button-primary">Regular</button>
+              <button class="pf-button pf-button-primary pf-button-lg">Large</button>
+            </div>
+          </div>
+          
+          <div>
+            <h4 style="margin-bottom: var(--pf-space-md);">Button Group</h4>
+            <div class="pf-flex" style="gap: 0;">
+              <button class="pf-button pf-button-secondary" style="border-radius: var(--pf-radius-md) 0 0 var(--pf-radius-md);">Left</button>
+              <button class="pf-button pf-button-secondary" style="border-radius: 0; border-left: none; border-right: none;">Center</button>
+              <button class="pf-button pf-button-secondary" style="border-radius: 0 var(--pf-radius-md) var(--pf-radius-md) 0;">Right</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges & Labels -->
+      <div class="pf-panel" style="margin-bottom: var(--pf-space-3xl);">
+        <h3 style="margin-bottom: var(--pf-space-xl);">Badges & Labels</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: var(--pf-space-lg);">
+          <div>
+            <h4 style="margin-bottom: var(--pf-space-md);">Badge Variants</h4>
+            <div class="pf-flex" style="gap: var(--pf-space-sm); flex-wrap: wrap;">
+              <span class="pf-badge pf-badge-primary">Primary</span>
+              <span class="pf-badge pf-badge-secondary">Secondary</span>
+              <span class="pf-badge pf-badge-success">Success</span>
+              <span class="pf-badge pf-badge-warning">Warning</span>
+              <span class="pf-badge pf-badge-error">Error</span>
+              <span class="pf-badge pf-badge-info">Info</span>
+            </div>
+          </div>
+          
+          <div>
+            <h4 style="margin-bottom: var(--pf-space-md);">Badge Sizes</h4>
+            <div class="pf-flex" style="gap: var(--pf-space-sm); flex-wrap: wrap; align-items: center;">
+              <span class="pf-badge pf-badge-primary" style="font-size: var(--pf-font-size-xs); padding: 2px 8px;">Small</span>
+              <span class="pf-badge pf-badge-primary">Regular</span>
+              <span class="pf-badge pf-badge-primary" style="font-size: var(--pf-font-size-lg); padding: 8px 16px;">Large</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cards & Panels -->
+      <div class="pf-panel" style="margin-bottom: var(--pf-space-3xl);">
+        <h3 style="margin-bottom: var(--pf-space-xl);">Cards & Panels</h3>
+        
+        <div class="pf-grid pf-grid-3">
+          <div class="pf-card">
+            <h4>Standard Card</h4>
+            <p style="color: var(--pf-text-secondary);">A basic card with subtle elevation</p>
+          </div>
+          
+          <div class="pf-card pf-card-elevated">
+            <h4>Elevated Card</h4>
+            <p style="color: var(--pf-text-secondary);">Higher elevation for emphasis</p>
+          </div>
+          
+          <div class="pf-card pf-card-interactive">
+            <h4>Interactive Card</h4>
+            <p style="color: var(--pf-text-secondary);">Hover me for interaction</p>
+          </div>
+        </div>
+        
+        <div style="margin-top: var(--pf-space-xl);">
+          <div class="pf-panel" style="position: relative;">
+            <div class="pf-tape pf-tape-top-left"></div>
+            <h4>Panel with Tape</h4>
+            <p style="color: var(--pf-text-secondary);">Panels can have decorative tape effects</p>
+          </div>
+        </div>
+        
+        <div style="margin-top: var(--pf-space-xl);">
+          <div class="pf-sticky-note pf-sticky-note-yellow">
+            📝 This is a sticky note! Perfect for annotations and quick reminders.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tables -->
+      <div class="pf-panel" style="margin-bottom: var(--pf-space-3xl);">
+        <h3 style="margin-bottom: var(--pf-space-xl);">Tables</h3>
+        
+        <div style="overflow-x: auto;">
+          <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+              <tr style="background: var(--pf-surface-secondary); border-bottom: 2px solid var(--pf-border-color);">
+                <th style="padding: var(--pf-space-md); text-align: left;">Element</th>
+                <th style="padding: var(--pf-space-md); text-align: left;">Purpose</th>
+                <th style="padding: var(--pf-space-md); text-align: left;">Status</th>
+                <th style="padding: var(--pf-space-md); text-align: right;">Priority</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid var(--pf-border-subtle);">
+                <td style="padding: var(--pf-space-md);"><strong>Paper Stacking</strong></td>
+                <td style="padding: var(--pf-space-md);">Signature effect</td>
+                <td style="padding: var(--pf-space-md);"><span class="pf-badge pf-badge-success">Complete</span></td>
+                <td style="padding: var(--pf-space-md); text-align: right;">High</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--pf-border-subtle);">
+                <td style="padding: var(--pf-space-md);"><strong>Layer Control</strong></td>
+                <td style="padding: var(--pf-space-md);">Shadow adjustment</td>
+                <td style="padding: var(--pf-space-md);"><span class="pf-badge pf-badge-success">Complete</span></td>
+                <td style="padding: var(--pf-space-md); text-align: right;">High</td>
+              </tr>
+              <tr style="border-bottom: 1px solid var(--pf-border-subtle);">
+                <td style="padding: var(--pf-space-md);"><strong>Themes</strong></td>
+                <td style="padding: var(--pf-space-md);">Visual variants</td>
+                <td style="padding: var(--pf-space-md);"><span class="pf-badge pf-badge-success">6 Themes</span></td>
+                <td style="padding: var(--pf-space-md); text-align: right;">High</td>
+              </tr>
+              <tr>
+                <td style="padding: var(--pf-space-md);"><strong>Documentation</strong></td>
+                <td style="padding: var(--pf-space-md);">Usage guide</td>
+                <td style="padding: var(--pf-space-md);"><span class="pf-badge pf-badge-info">In Progress</span></td>
+                <td style="padding: var(--pf-space-md); text-align: right;">Medium</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Progress & Meters -->
+      <div class="pf-panel" style="margin-bottom: var(--pf-space-3xl);">
+        <h3 style="margin-bottom: var(--pf-space-xl);">Progress Bars & Meters</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: var(--pf-space-lg);">
+          <div>
+            <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Progress: 75%</label>
+            <progress value="75" max="100" style="width: 100%; height: 24px;"></progress>
+          </div>
+          
+          <div>
+            <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Meter: 6/10</label>
+            <meter value="6" min="0" max="10" style="width: 100%; height: 24px;"></meter>
+          </div>
+          
+          <div>
+            <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Meter (Low): 2/10</label>
+            <meter value="2" min="0" max="10" low="3" high="7" optimum="9" style="width: 100%; height: 24px;"></meter>
+          </div>
+          
+          <div>
+            <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Meter (High): 9/10</label>
+            <meter value="9" min="0" max="10" low="3" high="7" optimum="9" style="width: 100%; height: 24px;"></meter>
+          </div>
+        </div>
+      </div>
+
+      <!-- Details/Summary (Accordion) -->
+      <div class="pf-panel" style="margin-bottom: var(--pf-space-3xl);">
+        <h3 style="margin-bottom: var(--pf-space-xl);">Accordion (Details/Summary)</h3>
+        
+        <details style="margin-bottom: var(--pf-space-md); padding: var(--pf-space-md); background: var(--pf-surface-secondary); border-radius: var(--pf-radius-md);">
+          <summary style="cursor: pointer; font-weight: 600; padding: var(--pf-space-sm);">What is Paper-Fu?</summary>
+          <p style="margin-top: var(--pf-space-md); padding-left: var(--pf-space-md); color: var(--pf-text-secondary);">
+            Paper-Fu is a flat, minimalistic, layered, and softly shaded design methodology defined by obsessive micro-detail intentionality.
+          </p>
+        </details>
+        
+        <details style="margin-bottom: var(--pf-space-md); padding: var(--pf-space-md); background: var(--pf-surface-secondary); border-radius: var(--pf-radius-md);">
+          <summary style="cursor: pointer; font-weight: 600; padding: var(--pf-space-sm);">How many themes are available?</summary>
+          <p style="margin-top: var(--pf-space-md); padding-left: var(--pf-space-md); color: var(--pf-text-secondary);">
+            Paper-Fu includes 6 beautiful themes: Light, Dark, Zen Garden, Autumn Cabin, Neon Nights, and True Dark.
+          </p>
+        </details>
+        
+        <details style="padding: var(--pf-space-md); background: var(--pf-surface-secondary); border-radius: var(--pf-radius-md);">
+          <summary style="cursor: pointer; font-weight: 600; padding: var(--pf-space-sm);">Can I customize the shadow depth?</summary>
+          <p style="margin-top: var(--pf-space-md); padding-left: var(--pf-space-md); color: var(--pf-text-secondary);">
+            Yes! Use the Layer Depth Controller to adjust shadow intensity from 0.5x to 2.0x in real-time.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMS - EVERY INPUT TYPE -->
+  <section id="forms" class="pf-section">
+    <div class="pf-container">
+      <h2 class="pf-text-center" style="margin-bottom: var(--pf-space-md); font-size: var(--pf-font-size-4xl);">
+        📝 Complete Form Elements
+      </h2>
+      
+      <p class="pf-text-center" style="color: var(--pf-text-secondary); margin-bottom: var(--pf-space-3xl); font-size: var(--pf-font-size-lg);">
+        Every form input type styled consistently across all themes
+      </p>
+
+      <div class="pf-panel" style="max-width: 800px; margin: 0 auto;">
+        <form>
+          <!-- Text Inputs -->
+          <fieldset style="border: 1px solid var(--pf-border-color); border-radius: var(--pf-radius-md); padding: var(--pf-space-xl); margin-bottom: var(--pf-space-xl);">
+            <legend style="padding: 0 var(--pf-space-sm); font-weight: 600; font-size: var(--pf-font-size-lg);">Text Inputs</legend>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="text-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Text Input</label>
+              <input type="text" id="text-input" placeholder="Enter text..." style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="email-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Email Input</label>
+              <input type="email" id="email-input" placeholder="email@example.com" style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="password-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Password Input</label>
+              <input type="password" id="password-input" placeholder="Enter password..." style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="search-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Search Input</label>
+              <input type="search" id="search-input" placeholder="Search..." style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="url-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">URL Input</label>
+              <input type="url" id="url-input" placeholder="https://example.com" style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="tel-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Telephone Input</label>
+              <input type="tel" id="tel-input" placeholder="(555) 123-4567" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="textarea" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Textarea</label>
+              <textarea id="textarea" rows="4" placeholder="Enter multiple lines of text..." style="width: 100%;"></textarea>
+            </div>
+          </fieldset>
+
+          <!-- Number & Date Inputs -->
+          <fieldset style="border: 1px solid var(--pf-border-color); border-radius: var(--pf-radius-md); padding: var(--pf-space-xl); margin-bottom: var(--pf-space-xl);">
+            <legend style="padding: 0 var(--pf-space-sm); font-weight: 600; font-size: var(--pf-font-size-lg);">Number & Date Inputs</legend>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="number-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Number Input</label>
+              <input type="number" id="number-input" min="0" max="100" value="50" style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="range-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Range Slider</label>
+              <input type="range" id="range-input" min="0" max="100" value="50" style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="date-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Date Input</label>
+              <input type="date" id="date-input" style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="time-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Time Input</label>
+              <input type="time" id="time-input" style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="datetime-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Datetime-Local Input</label>
+              <input type="datetime-local" id="datetime-input" style="width: 100%;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="month-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Month Input</label>
+              <input type="month" id="month-input" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="week-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Week Input</label>
+              <input type="week" id="week-input" style="width: 100%;">
+            </div>
+          </fieldset>
+
+          <!-- Select & Options -->
+          <fieldset style="border: 1px solid var(--pf-border-color); border-radius: var(--pf-radius-md); padding: var(--pf-space-xl); margin-bottom: var(--pf-space-xl);">
+            <legend style="padding: 0 var(--pf-space-sm); font-weight: 600; font-size: var(--pf-font-size-lg);">Select & Options</legend>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="select-single" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Single Select</label>
+              <select id="select-single" style="width: 100%;">
+                <option>Choose an option...</option>
+                <option>Light Theme</option>
+                <option>Dark Theme</option>
+                <option>Zen Garden</option>
+                <option>Autumn Cabin</option>
+                <option>Neon Nights</option>
+                <option>True Dark</option>
+              </select>
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="select-multiple" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Multiple Select</label>
+              <select id="select-multiple" multiple size="4" style="width: 100%;">
+                <option>Option 1</option>
+                <option>Option 2</option>
+                <option>Option 3</option>
+                <option>Option 4</option>
+                <option>Option 5</option>
+              </select>
+            </div>
+            
+            <div>
+              <label for="datalist-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Datalist Input</label>
+              <input list="themes" id="datalist-input" placeholder="Type to search themes..." style="width: 100%;">
+              <datalist id="themes">
+                <option value="Light">
+                <option value="Dark">
+                <option value="Zen Garden">
+                <option value="Autumn Cabin">
+                <option value="Neon Nights">
+                <option value="True Dark">
+              </datalist>
+            </div>
+          </fieldset>
+
+          <!-- Checkboxes & Radio Buttons -->
+          <fieldset style="border: 1px solid var(--pf-border-color); border-radius: var(--pf-radius-md); padding: var(--pf-space-xl); margin-bottom: var(--pf-space-xl);">
+            <legend style="padding: 0 var(--pf-space-sm); font-weight: 600; font-size: var(--pf-font-size-lg);">Checkboxes & Radio Buttons</legend>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label style="display: block; margin-bottom: var(--pf-space-md); font-weight: 500;">Checkboxes</label>
+              <div style="display: flex; flex-direction: column; gap: var(--pf-space-sm);">
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="checkbox" checked>
+                  <span>Enable paper stacking</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="checkbox">
+                  <span>Show tape effects</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="checkbox" checked>
+                  <span>Apply soft shadows</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="checkbox" disabled>
+                  <span>Disabled option</span>
+                </label>
+              </div>
+            </div>
+            
+            <div>
+              <label style="display: block; margin-bottom: var(--pf-space-md); font-weight: 500;">Radio Buttons</label>
+              <div style="display: flex; flex-direction: column; gap: var(--pf-space-sm);">
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="radio" name="theme-choice" value="light" checked>
+                  <span>Light Theme</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="radio" name="theme-choice" value="dark">
+                  <span>Dark Theme</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="radio" name="theme-choice" value="zen">
+                  <span>Zen Garden</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="radio" name="theme-choice" value="disabled" disabled>
+                  <span>Disabled option</span>
+                </label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Other Input Types -->
+          <fieldset style="border: 1px solid var(--pf-border-color); border-radius: var(--pf-radius-md); padding: var(--pf-space-xl); margin-bottom: var(--pf-space-xl);">
+            <legend style="padding: 0 var(--pf-space-sm); font-weight: 600; font-size: var(--pf-font-size-lg);">Other Input Types</legend>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="color-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Color Picker</label>
+              <input type="color" id="color-input" value="#3b82f6" style="width: 100px; height: 50px; cursor: pointer;">
+            </div>
+            
+            <div style="margin-bottom: var(--pf-space-lg);">
+              <label for="file-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">File Upload</label>
+              <input type="file" id="file-input" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Toggle Switch (Checkbox styled)</label>
+              <label style="display: inline-flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                <input type="checkbox" checked style="width: 50px; height: 26px;">
+                <span>Enable feature</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Form Actions -->
+          <div class="pf-flex" style="gap: var(--pf-space-md); justify-content: flex-end;">
+            <button type="reset" class="pf-button pf-button-secondary">Reset Form</button>
+            <button type="submit" class="pf-button pf-button-primary">Submit Form</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pf-section" style="padding: var(--pf-space-2xl) 0; border-top: 1px solid var(--pf-border-subtle); background: var(--pf-bg-secondary);">
+    <div class="pf-container">
+      <div class="pf-text-center">
+        <p style="color: var(--pf-text-secondary); margin-bottom: var(--pf-space-sm); font-size: var(--pf-font-size-lg);">
+          🥋 Paper-Fu - A Design Methodology
+        </p>
+        <p style="color: var(--pf-text-tertiary); font-size: var(--pf-font-size-sm); margin: 0;">
+          Created with obsessive micro-detail intentionality
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/theme-switcher-enhanced.js"></script>
+  <script src="js/layer-controller.js"></script>
+  
+  <!-- Mobile Navigation Toggle -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggle = document.querySelector('.pf-nav-toggle');
+      const links = document.querySelector('.pf-nav-links');
+      
+      if (toggle && links) {
+        toggle.addEventListener('click', () => {
+          links.classList.toggle('open');
+          toggle.textContent = links.classList.contains('open') ? '✕' : '☰';
+        });
+        
+        links.querySelectorAll('.pf-nav-link').forEach(link => {
+          link.addEventListener('click', () => {
+            links.classList.remove('open');
+            toggle.textContent = '☰';
+          });
+        });
+      }
+      
+      // Active state tracking
+      const sections = document.querySelectorAll('section[id]');
+      const navLinks = document.querySelectorAll('.pf-nav-link');
+      
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          if (window.pageYOffset >= sectionTop - 100) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${current}`) {
+            link.classList.add('active');
+          }
+        });
+      });
+      
+      // Scrolled nav effect
+      const nav = document.querySelector('.pf-nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

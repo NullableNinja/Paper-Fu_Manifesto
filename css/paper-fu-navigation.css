@@ -1,0 +1,211 @@
+/**
+ * Paper-Fu Modern Navigation
+ * Elegant, clean navigation inspired by The Nullable Byte
+ */
+
+.pf-nav {
+  background: var(--pf-surface-primary);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--pf-border-color);
+  box-shadow: var(--pf-shadow-sm);
+  transition: all 0.3s ease;
+}
+
+.pf-nav-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--pf-space-xl);
+}
+
+.pf-nav-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--pf-space-xl);
+  min-height: 70px;
+}
+
+/* Logo/Brand */
+.pf-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-sm);
+  font-size: var(--pf-font-size-xl);
+  font-weight: 600;
+  color: var(--pf-text-primary);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.pf-nav-brand:hover {
+  opacity: 0.8;
+}
+
+.pf-nav-brand-icon {
+  font-size: 1.5em;
+}
+
+/* Navigation Links Container */
+.pf-nav-links {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-md);
+  flex: 1;
+  justify-content: center;
+}
+
+/* Individual Navigation Links */
+.pf-nav-link {
+  position: relative;
+  padding: var(--pf-space-sm) var(--pf-space-md);
+  font-size: var(--pf-font-size-base);
+  font-weight: 500;
+  color: var(--pf-text-secondary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+  border-radius: var(--pf-radius-sm);
+}
+
+.pf-nav-link:hover {
+  color: var(--pf-accent-primary);
+  background: var(--pf-surface-secondary);
+}
+
+.pf-nav-link.active {
+  color: var(--pf-accent-primary);
+  background: var(--pf-surface-secondary);
+}
+
+/* Underline effect on hover */
+.pf-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--pf-accent-primary);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+
+.pf-nav-link:hover::after,
+.pf-nav-link.active::after {
+  width: 80%;
+}
+
+/* Navigation Actions (right side) */
+.pf-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--pf-space-md);
+}
+
+/* Mobile Menu Toggle */
+.pf-nav-toggle {
+  display: none;
+  padding: var(--pf-space-sm);
+  background: transparent;
+  border: none;
+  color: var(--pf-text-primary);
+  font-size: var(--pf-font-size-xl);
+  cursor: pointer;
+  border-radius: var(--pf-radius-sm);
+  transition: all 0.2s ease;
+}
+
+.pf-nav-toggle:hover {
+  background: var(--pf-surface-secondary);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .pf-nav-content {
+    flex-wrap: wrap;
+  }
+  
+  .pf-nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--pf-space-xs);
+    padding: var(--pf-space-md) 0;
+    border-top: 1px solid var(--pf-border-color);
+  }
+  
+  .pf-nav-links.open {
+    display: flex;
+  }
+  
+  .pf-nav-link {
+    padding: var(--pf-space-md);
+    text-align: left;
+  }
+  
+  .pf-nav-toggle {
+    display: block;
+  }
+  
+  .pf-nav-actions {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: var(--pf-space-md);
+    border-top: 1px solid var(--pf-border-color);
+  }
+}
+
+/* Sticky Navigation Enhancement */
+.pf-nav.scrolled {
+  box-shadow: var(--pf-shadow-md);
+}
+
+/* Navigation Dropdown (for nested menus) */
+.pf-nav-dropdown {
+  position: relative;
+}
+
+.pf-nav-dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background: var(--pf-surface-primary);
+  border: 1px solid var(--pf-border-color);
+  border-radius: var(--pf-radius-md);
+  box-shadow: var(--pf-shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+  z-index: var(--pf-z-dropdown);
+  margin-top: var(--pf-space-xs);
+}
+
+.pf-nav-dropdown:hover .pf-nav-dropdown-content {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.pf-nav-dropdown-link {
+  display: block;
+  padding: var(--pf-space-sm) var(--pf-space-md);
+  color: var(--pf-text-secondary);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pf-nav-dropdown-link:hover {
+  background: var(--pf-surface-secondary);
+  color: var(--pf-accent-primary);
+}
+
+.pf-nav-dropdown-link:first-child {
+  border-radius: var(--pf-radius-md) var(--pf-radius-md) 0 0;
+}
+
+.pf-nav-dropdown-link:last-child {
+  border-radius: 0 0 var(--pf-radius-md) var(--pf-radius-md);
+}

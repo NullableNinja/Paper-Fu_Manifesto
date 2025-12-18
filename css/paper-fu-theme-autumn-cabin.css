@@ -1,0 +1,454 @@
+/* ============================================
+   PAPER-FU THEME: AUTUMN CABIN
+   Description: Cozy warm retreat (DARK THEME)
+   Mood: Warm, Nostalgic, Inviting
+   Colors: Burnt orange, deep brown, golden yellow
+   ============================================ */
+
+/* Import fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Caveat:wght@400;700&display=swap');
+
+/* ============================================
+   1. COLOR PALETTE - DARK THEME
+   ============================================ */
+:root {
+  /* Background Colors - DARK */
+  --pf-bg-primary: #1a0f0a;
+  --pf-bg-secondary: #2a1810;
+  --pf-bg-tertiary: #3d2417;
+  
+  /* Surface Colors (for cards/panels) - DARK */
+  --pf-surface-1: #4a2c2a;
+  --pf-surface-2: #5c3932;
+  --pf-surface-3: #6d4a3a;
+  
+  /* Text Colors - LIGHT TEXT ON DARK */
+  --pf-text-primary: #fef3e2;
+  --pf-text-secondary: #e8d5c4;
+  --pf-text-tertiary: #b8a394;
+  --pf-text-inverse: #1a0f0a;
+  
+  /* Accent Colors - AUTUMN PALETTE */
+  --pf-accent-primary: #cc5500;
+  --pf-accent-primary-hover: #e67635;
+  --pf-accent-primary-alpha: rgba(204, 85, 0, 0.15);
+  --pf-accent-secondary: #f4a261;
+  --pf-accent-success: #8fb38a;
+  --pf-accent-warning: #d4a373;
+  --pf-accent-error: #a8594f;
+  
+  /* Autumn-specific colors */
+  --autumn-gold: #d4a373;
+  --autumn-rust: #8b4513;
+  --autumn-maple: #d2691e;
+  --firelight: #ff8c42;
+  
+  /* Border Colors */
+  --pf-border-subtle: rgba(204, 85, 0, 0.2);
+  --pf-border-medium: rgba(244, 162, 97, 0.3);
+  --pf-border-strong: rgba(255, 140, 66, 0.4);
+  
+  /* Shadow Colors - DARKER */
+  --pf-shadow-color: rgba(0, 0, 0, 0.5);
+  --pf-shadow-color-strong: rgba(0, 0, 0, 0.6);
+}
+
+/* ============================================
+   2. TYPOGRAPHY
+   ============================================ */
+:root {
+  --pf-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --pf-font-secondary: 'Georgia', 'Palatino', serif;
+  --pf-font-mono: 'Courier New', Courier, monospace;
+  --pf-font-handwritten: 'Caveat', cursive;
+}
+
+/* ============================================
+   3. BACKGROUND PATTERNS & TEXTURES
+   ============================================ */
+
+body {
+  background-color: var(--pf-bg-primary);
+  background-image: 
+    radial-gradient(circle at 10% 10%, rgba(255, 140, 66, 0.08), transparent 40%),
+    radial-gradient(circle at 90% 90%, rgba(204, 85, 0, 0.06), transparent 40%);
+}
+
+/* Wood grain texture */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(139, 69, 19, 0.05) 3px,
+      rgba(139, 69, 19, 0.05) 6px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(74, 44, 42, 0.3),
+      rgba(74, 44, 42, 0.3) 1px,
+      transparent 1px,
+      transparent 60px
+    );
+  opacity: 0.8;
+}
+
+/* Falling leaves pattern */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  background-image: 
+    radial-gradient(ellipse 8px 12px at 12% 15%, rgba(204, 85, 0, 0.15), transparent),
+    radial-gradient(ellipse 10px 14px at 45% 35%, rgba(244, 162, 97, 0.12), transparent),
+    radial-gradient(ellipse 7px 11px at 78% 25%, rgba(168, 89, 79, 0.15), transparent),
+    radial-gradient(ellipse 9px 13px at 25% 65%, rgba(210, 105, 30, 0.13), transparent),
+    radial-gradient(ellipse 11px 15px at 88% 75%, rgba(204, 85, 0, 0.14), transparent),
+    radial-gradient(ellipse 8px 12px at 55% 85%, rgba(244, 162, 97, 0.11), transparent);
+  background-size: 300px 400px;
+  animation: fallLeaves 120s linear infinite;
+  opacity: 0.4;
+}
+
+@keyframes fallLeaves {
+  0% { background-position: 0 0, 100px 0, 200px 0, 50px 0, 150px 0, 250px 0; }
+  100% { background-position: 0 100vh, 100px 100vh, 200px 100vh, 50px 100vh, 150px 100vh, 250px 100vh; }
+}
+
+/* ============================================
+   4. COMPONENT OVERRIDES
+   ============================================ */
+
+/* Cards with warm firelight glow */
+.pf-card {
+  background: var(--pf-surface-1);
+  border: 1px solid var(--pf-border-subtle);
+  box-shadow: 
+    0 4px 24px var(--pf-shadow-color),
+    0 2px 12px rgba(255, 140, 66, 0.15);
+}
+
+.pf-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(204, 85, 0, 0.08), rgba(255, 140, 66, 0.05));
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--pf-transition-base);
+}
+
+.pf-card:hover {
+  border-color: var(--pf-border-medium);
+  box-shadow: 
+    0 8px 40px var(--pf-shadow-color-strong),
+    0 4px 20px rgba(255, 140, 66, 0.25),
+    0 0 30px rgba(255, 140, 66, 0.15);
+  transform: translateY(-4px) rotate(0.3deg);
+}
+
+.pf-card:hover::before {
+  opacity: 1;
+}
+
+/* Elevated cards */
+.pf-card-elevated {
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border-medium);
+  box-shadow: 
+    0 16px 64px var(--pf-shadow-color-strong),
+    0 8px 32px rgba(255, 140, 66, 0.2),
+    0 0 40px rgba(255, 140, 66, 0.15);
+}
+
+/* Panels */
+.pf-panel {
+  background: var(--pf-surface-1);
+  border: 1px solid var(--pf-border-subtle);
+  box-shadow: 
+    0 10px 40px var(--pf-shadow-color),
+    0 4px 20px rgba(255, 140, 66, 0.15);
+}
+
+/* Buttons with firelight glow */
+.pf-button-primary {
+  background: linear-gradient(135deg, var(--pf-accent-primary), var(--firelight));
+  color: var(--pf-text-inverse);
+  box-shadow: 
+    0 2px 8px var(--pf-shadow-color),
+    0 0 20px rgba(255, 140, 66, 0.3);
+}
+
+.pf-button-primary:hover {
+  background: linear-gradient(135deg, var(--pf-accent-primary-hover), #ffaa66);
+  box-shadow: 
+    0 4px 12px var(--pf-shadow-color-strong),
+    0 0 30px rgba(255, 140, 66, 0.5);
+}
+
+.pf-button-secondary {
+  background: var(--pf-surface-2);
+  color: var(--pf-text-primary);
+  border: 1px solid var(--pf-border-medium);
+}
+
+.pf-button-secondary:hover {
+  background: var(--pf-surface-3);
+  border-color: var(--pf-accent-primary);
+  box-shadow: 0 0 15px rgba(255, 140, 66, 0.2);
+}
+
+/* Forms */
+.pf-input,
+.pf-textarea,
+.pf-select {
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border-medium);
+  color: var(--pf-text-primary);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.pf-input:focus,
+.pf-textarea:focus,
+.pf-select:focus {
+  background: var(--pf-surface-1);
+  border-color: var(--pf-accent-primary);
+  box-shadow: 
+    0 0 0 3px var(--pf-accent-primary-alpha),
+    0 0 20px rgba(255, 140, 66, 0.2);
+}
+
+.pf-input::placeholder,
+.pf-textarea::placeholder {
+  color: var(--pf-text-tertiary);
+}
+
+/* ============================================
+   5. MICRO-DETAILS
+   ============================================ */
+
+/* Tape elements - autumn gold */
+.pf-tape {
+  background: rgba(212, 163, 115, 0.7);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(212, 163, 115, 0.3);
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Sticky notes - warm autumn colors */
+.pf-sticky-note-yellow {
+  background: #ffd89b;
+  border-bottom: 2px solid #f4c97d;
+  color: #3d2417;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(255, 140, 66, 0.1);
+}
+
+.pf-sticky-note-pink {
+  background: #f4a5a5;
+  border-bottom: 2px solid #e89494;
+  color: #3d1617;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(244, 162, 97, 0.1);
+}
+
+.pf-sticky-note-blue {
+  background: #a8c4d4;
+  border-bottom: 2px solid #97b3c3;
+  color: #16293d;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(168, 196, 212, 0.1);
+}
+
+.pf-sticky-note-green {
+  background: #b8d4a8;
+  border-bottom: 2px solid #a7c397;
+  color: #163d29;
+  box-shadow: 
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 15px rgba(184, 212, 168, 0.1);
+}
+
+/* Handwritten elements */
+.pf-handwritten {
+  color: var(--firelight);
+  text-shadow: 0 0 10px rgba(255, 140, 66, 0.3);
+}
+
+/* ============================================
+   6. NAVIGATION (Theme-specific)
+   ============================================ */
+
+.pf-nav {
+  background: var(--pf-surface-1);
+  border-bottom: 1px solid var(--pf-border-subtle);
+  box-shadow: 
+    0 2px 8px var(--pf-shadow-color),
+    0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Warm autumn accent line */
+.pf-nav::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, 
+    transparent, 
+    var(--pf-accent-primary) 50%, 
+    transparent);
+  opacity: 0.4;
+}
+
+.pf-nav-link {
+  color: var(--pf-text-secondary);
+  transition: color var(--pf-transition-fast);
+}
+
+.pf-nav-link:hover {
+  color: var(--firelight);
+  text-shadow: 0 0 10px rgba(255, 140, 66, 0.3);
+}
+
+.pf-nav-link.active {
+  color: var(--firelight);
+  font-weight: 600;
+  text-shadow: 0 0 10px rgba(255, 140, 66, 0.3);
+}
+
+/* ============================================
+   7. CODE BLOCKS (Theme-specific)
+   ============================================ */
+
+.pf-code-block {
+  background: var(--pf-surface-2);
+  border: 1px solid var(--pf-border-subtle);
+  border-radius: var(--pf-radius-md);
+  padding: var(--pf-space-lg);
+  font-family: var(--pf-font-mono);
+  font-size: var(--pf-font-size-sm);
+  overflow-x: auto;
+  box-shadow: 
+    0 4px 12px var(--pf-shadow-color),
+    inset 0 1px 0 rgba(255, 140, 66, 0.05);
+}
+
+code {
+  font-family: var(--pf-font-mono);
+  background: var(--pf-surface-2);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--pf-radius-sm);
+  font-size: 0.9em;
+  border: 1px solid var(--pf-border-subtle);
+}
+
+/* ============================================
+   8. SPECIAL ELEMENTS
+   ============================================ */
+
+/* Highlight box */
+.pf-highlight {
+  background: linear-gradient(120deg, rgba(255, 140, 66, 0.15) 0%, rgba(212, 163, 115, 0.12) 100%);
+  border-left: 4px solid var(--pf-accent-primary);
+  padding: var(--pf-space-lg);
+  border-radius: var(--pf-radius-md);
+  margin: var(--pf-space-lg) 0;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 140, 66, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(255, 140, 66, 0.05);
+}
+
+/* Quote block */
+.pf-quote {
+  border-left: 4px solid var(--autumn-maple);
+  padding-left: var(--pf-space-lg);
+  font-style: italic;
+  color: var(--pf-text-secondary);
+  margin: var(--pf-space-lg) 0;
+}
+
+/* Divider */
+.pf-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--pf-border-medium), transparent);
+  margin: var(--pf-space-xl) 0;
+  border: none;
+  box-shadow: 0 0 10px rgba(255, 140, 66, 0.1);
+}
+
+/* Maple leaf decorations for hero sections */
+.pf-panel-hero::before {
+  content: '🍂';
+  position: absolute;
+  top: 15%;
+  right: 12%;
+  font-size: 2.5rem;
+  opacity: 0.12;
+  animation: floatLeaf 8s ease-in-out infinite;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+.pf-panel-hero::after {
+  content: '🍁';
+  position: absolute;
+  bottom: 25%;
+  left: 8%;
+  font-size: 2rem;
+  opacity: 0.1;
+  animation: floatLeaf 10s ease-in-out infinite reverse;
+  transform-origin: center;
+  pointer-events: none;
+}
+
+@keyframes floatLeaf {
+  0%, 100% { 
+    transform: translateY(0) rotate(0deg) translateX(0);
+  }
+  25% {
+    transform: translateY(-15px) rotate(5deg) translateX(5px);
+  }
+  50% { 
+    transform: translateY(-25px) rotate(-3deg) translateX(-5px);
+  }
+  75% {
+    transform: translateY(-15px) rotate(4deg) translateX(3px);
+  }
+}
+
+/* Firelight glow effect */
+.autumn-glow {
+  box-shadow: 0 0 30px rgba(255, 140, 66, 0.3);
+  animation: fireGlow 3s ease-in-out infinite;
+}
+
+@keyframes fireGlow {
+  0%, 100% { box-shadow: 0 0 30px rgba(255, 140, 66, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(255, 140, 66, 0.5); }
+}
