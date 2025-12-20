@@ -1,0 +1,361 @@
+/* ============================================
+   PAPER-FU THEME: BLUEPRINT
+   Description: Technical drawing aesthetic with grid paper
+   Mood: Precision, Engineering, Architectural
+   ============================================ */
+
+/* Import technical fonts */
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Orbitron:wght@500;700;900&display=swap');
+
+/* ============================================
+   1. COLOR PALETTE
+   ============================================ */
+:root {
+  /* Background Colors - blueprint blue */
+  --pf-bg-primary: #0d47a1;
+  --pf-bg-secondary: #1565c0;
+  --pf-bg-tertiary: #1976d2;
+
+  /* Surface Colors */
+  --pf-surface-1: #0d47a1;
+  --pf-surface-2: #1565c0;
+  --pf-surface-3: #1976d2;
+
+  /* Text Colors - white/cyan on blue */
+  --pf-text-primary: #e3f2fd;
+  --pf-text-secondary: #90caf9;
+  --pf-text-tertiary: #64b5f6;
+  --pf-text-inverse: #0d47a1;
+  
+  /* Accent Colors - white and cyan */
+  --pf-accent-primary: #ffffff;
+  --pf-accent-primary-hover: #e3f2fd;
+  --pf-accent-primary-alpha: rgba(255, 255, 255, 0.1);
+  --pf-accent-secondary: #00e5ff;
+  --pf-accent-success: #69f0ae;
+  --pf-accent-warning: #ffd54f;
+  --pf-accent-error: #ff6e40;
+  
+  /* Border Colors */
+  --pf-border-subtle: rgba(255, 255, 255, 0.1);
+  --pf-border-medium: rgba(255, 255, 255, 0.2);
+  --pf-border-strong: rgba(255, 255, 255, 0.4);
+  
+  /* Shadow Colors */
+  --pf-shadow-color: rgba(0, 0, 0, 0.3);
+  --pf-shadow-color-strong: rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   2. TYPOGRAPHY
+   ============================================ */
+:root {
+  --pf-font-primary: 'Roboto Mono', 'Courier New', monospace;
+  --pf-font-secondary: 'Roboto Mono', monospace;
+  --pf-font-mono: 'Roboto Mono', monospace;
+  --pf-font-handwritten: 'Roboto Mono', monospace;
+  --pf-font-headline: 'Orbitron', sans-serif;
+}
+
+/* ============================================
+   3. BACKGROUND & GRID
+   ============================================ */
+body {
+  background-color: var(--pf-bg-primary);
+  background-image:
+    /* Fine grid */
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    /* Major grid */
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size:
+    10px 10px,
+    10px 10px,
+    50px 50px,
+    50px 50px;
+  background-position: 0 0, 0 0, -1px -1px, -1px -1px;
+  color: var(--pf-text-primary);
+  font-family: var(--pf-font-primary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  letter-spacing: 0.02em;
+}
+
+/* Blueprint corner marks */
+body::before {
+  content: '';
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  border-top: 2px solid rgba(255, 255, 255, 0.3);
+  border-left: 2px solid rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 60px;
+  height: 60px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  border-right: 2px solid rgba(255, 255, 255, 0.3);
+  pointer-events: none;
+  z-index: 1000;
+}
+
+/* Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--pf-font-headline);
+  font-weight: 700;
+  color: var(--pf-accent-primary);
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+p {
+  margin-bottom: 1em;
+}
+
+a {
+  color: var(--pf-accent-secondary);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--pf-accent-secondary);
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  color: var(--pf-accent-primary);
+  border-bottom-color: var(--pf-accent-primary);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
+/* ============================================
+   4. COMPONENT OVERRIDES
+   ============================================ */
+
+/* Cards - technical drawing boxes */
+.pf-card {
+  background: rgba(13, 71, 161, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 20px rgba(0, 229, 255, 0.2),
+              inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.pf-card-elevated {
+  background: rgba(21, 101, 192, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 30px rgba(0, 229, 255, 0.4),
+              inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Panels */
+.pf-panel {
+  background: rgba(13, 71, 161, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+}
+
+.pf-panel::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, transparent 48%, rgba(255, 255, 255, 0.1) 49%, rgba(255, 255, 255, 0.1) 51%, transparent 52%);
+  background-size: 10px 10px;
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* Buttons */
+.pf-button-primary {
+  background: transparent;
+  color: var(--pf-accent-primary);
+  border: 2px solid var(--pf-accent-primary);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+}
+
+.pf-button-primary:hover {
+  background: var(--pf-accent-primary);
+  color: var(--pf-text-inverse);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+}
+
+.pf-button-secondary {
+  background: transparent;
+  color: var(--pf-accent-secondary);
+  border: 2px solid var(--pf-accent-secondary);
+}
+
+.pf-button-secondary:hover {
+  background: var(--pf-accent-secondary);
+  color: var(--pf-text-inverse);
+}
+
+/* Forms */
+.pf-input,
+.pf-textarea,
+.pf-select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="url"],
+input[type="tel"],
+input[type="number"],
+textarea,
+select {
+  background: rgba(13, 71, 161, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: var(--pf-text-primary);
+  font-family: var(--pf-font-mono);
+  padding: 0.6rem 0.75rem;
+  border-radius: 0;
+}
+
+.pf-input:focus,
+.pf-textarea:focus,
+.pf-select:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--pf-accent-primary);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.pf-input::placeholder,
+.pf-textarea::placeholder,
+input::placeholder,
+textarea::placeholder {
+  color: var(--pf-text-tertiary);
+  font-style: italic;
+}
+
+/* ============================================
+   5. MICRO-DETAILS
+   ============================================ */
+
+/* Tape elements - technical tape */
+.pf-tape {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+/* Sticky notes - tech labels */
+.pf-sticky-note,
+.pf-sticky-note-yellow,
+.pf-sticky-note-pink,
+.pf-sticky-note-blue,
+.pf-sticky-note-green {
+  font-family: var(--pf-font-mono);
+  font-size: 0.85rem;
+  border: 2px solid;
+}
+
+.pf-sticky-note-yellow {
+  background: rgba(255, 235, 59, 0.15);
+  border-color: #ffd54f;
+  color: #ffd54f;
+}
+
+.pf-sticky-note-pink {
+  background: rgba(255, 110, 64, 0.15);
+  border-color: #ff6e40;
+  color: #ff6e40;
+}
+
+.pf-sticky-note-blue {
+  background: rgba(0, 229, 255, 0.15);
+  border-color: #00e5ff;
+  color: #00e5ff;
+}
+
+.pf-sticky-note-green {
+  background: rgba(105, 240, 174, 0.15);
+  border-color: #69f0ae;
+  color: #69f0ae;
+}
+
+/* Navigation */
+.pf-nav {
+  background: rgba(13, 71, 161, 0.9);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+}
+
+.pf-nav-link {
+  color: var(--pf-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.pf-nav-link:hover {
+  color: var(--pf-accent-primary);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+}
+
+.pf-nav-link.active {
+  color: var(--pf-accent-primary);
+  font-weight: 700;
+}
+
+/* Lists */
+ul li::before {
+  content: '▸';
+  color: var(--pf-accent-secondary);
+}
+
+ol li::before {
+  color: var(--pf-accent-primary);
+  font-family: var(--pf-font-headline);
+}
+
+/* Accordions */
+details {
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  background: rgba(13, 71, 161, 0.4);
+}
+
+details:hover {
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);
+}
+
+details[open] {
+  background: rgba(21, 101, 192, 0.6);
+  border-color: var(--pf-accent-primary);
+}
+
+summary::before {
+  color: var(--pf-accent-primary);
+}
+
+/* Code blocks */
+code {
+  background: rgba(0, 0, 0, 0.3);
+  color: var(--pf-accent-secondary);
+  padding: 0.125rem 0.375rem;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  font-family: var(--pf-font-mono);
+}
+
+pre {
+  background: rgba(0, 0, 0, 0.4);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}

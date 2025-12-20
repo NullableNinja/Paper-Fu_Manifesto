@@ -410,31 +410,6 @@ body {
   border-color: var(--pf-border-strong);
 }
 
-/* Forms */
-.pf-input,
-.pf-textarea,
-.pf-select {
-  background: var(--pf-surface-2);
-  border: 1px solid var(--pf-border-medium);
-  color: var(--pf-text-primary);
-  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.pf-input:focus,
-.pf-textarea:focus,
-.pf-select:focus {
-  background: var(--pf-surface-1);
-  border-color: var(--pf-accent-primary);
-  box-shadow: 
-    0 0 0 3px var(--pf-accent-primary-alpha),
-    inset 0 2px 8px rgba(0, 0, 0, 0.5);
-}
-
-.pf-input::placeholder,
-.pf-textarea::placeholder {
-  color: var(--pf-text-tertiary);
-}
-
 /* ============================================
    5. MICRO-DETAILS
    ============================================ */

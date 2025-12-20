@@ -8,9 +8,15 @@ class PaperFuThemeSwitcher {
     this.themes = {
       'light': {
         name: 'Light',
-        description: 'Modern Editorial',
+        description: 'Clean & Modern',
         icon: '☀️',
         colors: ['#f8f9fa', '#3b82f6', '#8b5cf6']
+      },
+      'newsprint': {
+        name: 'Newsprint',
+        description: 'Editorial Ink',
+        icon: '📰',
+        colors: ['#f5f5dc', '#2d2d2d', '#696969']
       },
       'dark': {
         name: 'Dark',
@@ -41,6 +47,24 @@ class PaperFuThemeSwitcher {
         description: 'Cinematic Monochrome',
         icon: '🎬',
         colors: ['#131416', '#ffffff', '#8b0000']
+      },
+      'blueprint': {
+        name: 'Blueprint',
+        description: 'Technical Drawing',
+        icon: '📐',
+        colors: ['#0d47a1', '#ffffff', '#00e5ff']
+      },
+      'vintage': {
+        name: 'Vintage',
+        description: 'Aged Parchment',
+        icon: '📜',
+        colors: ['#e8dcc4', '#3d2817', '#8b4513']
+      },
+      'terminal': {
+        name: 'Terminal',
+        description: 'Code Editor Dark',
+        icon: '💻',
+        colors: ['#1e1e1e', '#4ec9b0', '#569cd6']
       }
     };
     

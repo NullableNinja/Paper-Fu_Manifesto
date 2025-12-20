@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Paper-Fu Component Library - Complete UI element showcase">
+  <title>Components - Paper-Fu Design System</title>
+  
+  <!-- Core Framework -->
+  <link rel="stylesheet" href="css/paper-fu-core.css">
+  <link rel="stylesheet" href="css/paper-fu-navigation.css">
+  <link rel="stylesheet" href="css/paper-fu-stacked-paper.css">
+  <link rel="stylesheet" href="css/paper-fu-theme-selector.css">
+  
+  <!-- Theme (dynamically loaded by JS) -->
+  <link id="theme-stylesheet" rel="stylesheet" href="css/paper-fu-theme-light.css">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🥋</text></svg>">
+  
+  <style>
+    /* Custom scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: var(--pf-surface-secondary);
+      border-radius: var(--pf-radius-sm);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: var(--pf-accent-primary);
+      border-radius: var(--pf-radius-sm);
+      border: 2px solid var(--pf-surface-secondary);
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--pf-accent-secondary);
+    }
+
+    /* Component section spacing */
+    .component-section {
+      scroll-margin-top: 100px;
+    }
+
+    /* Quick nav sidebar */
+    .component-nav {
+      position: sticky;
+      top: 100px;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+
+    @media (max-width: 768px) {
+      .component-nav {
+        position: static;
+        max-height: none;
+      }
+    }
+  </style>
+
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="pf-nav" style="position: sticky; top: 0; z-index: var(--pf-z-sticky);">
+    <div class="pf-nav-container">
+      <div class="pf-nav-content">
+        <a href="index.html" class="pf-nav-brand">
+          <span class="pf-nav-brand-icon">🥋</span>
+          <span>Paper-Fu</span>
+        </a>
+        
+        <div class="pf-nav-links">
+          <a href="index.html#origin" class="pf-nav-link">Origin</a>
+          <a href="index.html#principles" class="pf-nav-link">Principles</a>
+          <a href="index.html#stacking" class="pf-nav-link">Paper Stacking</a>
+          <a href="components.html" class="pf-nav-link active">Components</a>
+        </div>
+        
+        <div class="pf-nav-actions">
+          <!-- Theme Selector Dropdown -->
+          <div data-pf-theme-selector></div>
+        </div>
+        
+        <button class="pf-nav-toggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pf-section" style="background: var(--pf-bg-secondary); padding: var(--pf-space-3xl) 0;">
+    <div class="pf-container">
+      <div class="pf-text-center">
+        <h1 style="font-size: var(--pf-font-size-5xl); margin-bottom: var(--pf-space-md);">
+          Component Library
+        </h1>
+        <p style="font-size: var(--pf-font-size-xl); color: var(--pf-text-secondary); max-width: 700px; margin: 0 auto;">
+          Every Paper-Fu component styled and ready to use. Copy, paste, and layer with purpose.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content with Sidebar -->
+  <div style="display: grid; grid-template-columns: 250px 1fr; gap: var(--pf-space-2xl); max-width: 1400px; margin: 0 auto; padding: var(--pf-space-2xl);">
+    
+    <!-- Quick Navigation Sidebar -->
+    <aside class="component-nav">
+      <div class="pf-panel">
+        <h3 style="margin-bottom: var(--pf-space-lg); font-size: var(--pf-font-size-lg);">Jump To</h3>
+        <nav style="display: flex; flex-direction: column; gap: var(--pf-space-xs);">
+          <a href="#typography" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Typography</a>
+          <a href="#lists" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Lists</a>
+          <a href="#buttons" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Buttons</a>
+          <a href="#badges" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Badges & Labels</a>
+          <a href="#cards" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Cards & Panels</a>
+          <a href="#stacking" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Paper Stacking</a>
+          <a href="#micro-details" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Micro-Details</a>
+          <a href="#tables" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Tables</a>
+          <a href="#progress" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Progress & Meters</a>
+          <a href="#accordion" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Accordions</a>
+          <a href="#forms-text" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Text Inputs</a>
+          <a href="#forms-number" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Number & Date</a>
+          <a href="#forms-select" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Selects & Options</a>
+          <a href="#forms-checkbox" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Checkboxes & Radio</a>
+          <a href="#forms-other" style="padding: var(--pf-space-sm); border-radius: var(--pf-radius-sm); text-decoration: none; transition: background 0.2s;">Other Inputs</a>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Component Sections -->
+    <main>
+      <!-- Typography -->
+      <section id="typography" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Typography</h2>
+          
+          <h1>Heading 1 - The largest heading</h1>
+          <h2>Heading 2 - Major section heading</h2>
+          <h3>Heading 3 - Subsection heading</h3>
+          <h4>Heading 4 - Minor heading</h4>
+          <h5>Heading 5 - Small heading</h5>
+          <h6>Heading 6 - Smallest heading</h6>
+          
+          <p style="margin-top: var(--pf-space-xl);">
+            This is a regular paragraph with <strong>bold text</strong>, <em>italic text</em>, 
+            <u>underlined text</u>, <mark>highlighted text</mark>, <del>deleted text</del>, 
+            <ins>inserted text</ins>, <small>small text</small>, <sup>superscript</sup>, 
+            <sub>subscript</sub>, and <code>inline code</code>.
+          </p>
+          
+          <p>
+            Here's a <a href="#">regular link</a> and here's an <a href="#" style="text-decoration: underline;">underlined link</a>.
+          </p>
+          
+          <blockquote style="border-left: 4px solid var(--pf-accent-primary); padding-left: var(--pf-space-lg); margin: var(--pf-space-xl) 0; font-style: italic;">
+            This is a blockquote. It's used for quotations and stands out from regular text.
+          </blockquote>
+          
+          <pre style="background: var(--pf-surface-secondary); padding: var(--pf-space-lg); border-radius: var(--pf-radius-md); overflow-x: auto;"><code>// This is preformatted code
+function paperFu() {
+  return "Obsessive micro-detail intentionality";
+}</code></pre>
+        </div>
+      </section>
+
+      <!-- Lists -->
+      <section id="lists" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Lists</h2>
+          
+          <div class="pf-grid pf-grid-3">
+            <div>
+              <h4>Unordered List</h4>
+              <ul>
+                <li>First item</li>
+                <li>Second item</li>
+                <li>Third item
+                  <ul>
+                    <li>Nested item 1</li>
+                    <li>Nested item 2</li>
+                  </ul>
+                </li>
+                <li>Fourth item</li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4>Ordered List</h4>
+              <ol>
+                <li>First step</li>
+                <li>Second step</li>
+                <li>Third step
+                  <ol>
+                    <li>Sub-step A</li>
+                    <li>Sub-step B</li>
+                  </ol>
+                </li>
+                <li>Fourth step</li>
+              </ol>
+            </div>
+            
+            <div>
+              <h4>Definition List</h4>
+              <dl>
+                <dt><strong>Paper-Fu</strong></dt>
+                <dd>A design methodology</dd>
+                <dt><strong>Layering</strong></dt>
+                <dd>Creating depth through z-index</dd>
+                <dt><strong>Shadows</strong></dt>
+                <dd>Soft, realistic depth cues</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Buttons -->
+      <section id="buttons" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Buttons</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--pf-space-2xl);">
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Button Variants</h4>
+              <div class="pf-flex" style="gap: var(--pf-space-sm); flex-wrap: wrap;">
+                <button class="pf-button pf-button-primary">Primary Button</button>
+                <button class="pf-button pf-button-secondary">Secondary Button</button>
+                <button class="pf-button pf-button-ghost">Ghost Button</button>
+                <button class="pf-button pf-button-primary" disabled>Disabled Button</button>
+              </div>
+            </div>
+            
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Button Sizes</h4>
+              <div class="pf-flex" style="gap: var(--pf-space-sm); flex-wrap: wrap; align-items: center;">
+                <button class="pf-button pf-button-primary pf-button-sm">Small</button>
+                <button class="pf-button pf-button-primary">Regular</button>
+                <button class="pf-button pf-button-primary pf-button-lg">Large</button>
+              </div>
+            </div>
+            
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Button Group</h4>
+              <div class="pf-flex" style="gap: 0;">
+                <button class="pf-button pf-button-secondary" style="border-radius: var(--pf-radius-md) 0 0 var(--pf-radius-md);">Left</button>
+                <button class="pf-button pf-button-secondary" style="border-radius: 0; border-left: none; border-right: none;">Center</button>
+                <button class="pf-button pf-button-secondary" style="border-radius: 0 var(--pf-radius-md) var(--pf-radius-md) 0;">Right</button>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Icon Buttons</h4>
+              <div class="pf-flex" style="gap: var(--pf-space-sm); flex-wrap: wrap;">
+                <button class="pf-button pf-button-primary">📁 Open File</button>
+                <button class="pf-button pf-button-secondary">💾 Save</button>
+                <button class="pf-button pf-button-ghost">🗑️ Delete</button>
+                <button class="pf-button pf-button-primary">⚙️ Settings</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Badges & Labels -->
+      <section id="badges" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Badges & Labels</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--pf-space-2xl);">
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Badge Variants</h4>
+              <div class="pf-flex" style="gap: var(--pf-space-sm); flex-wrap: wrap;">
+                <span class="pf-badge pf-badge-primary">Primary</span>
+                <span class="pf-badge pf-badge-secondary">Secondary</span>
+                <span class="pf-badge pf-badge-success">Success</span>
+                <span class="pf-badge pf-badge-warning">Warning</span>
+                <span class="pf-badge pf-badge-error">Error</span>
+                <span class="pf-badge pf-badge-info">Info</span>
+              </div>
+            </div>
+            
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Badge Sizes</h4>
+              <div class="pf-flex" style="gap: var(--pf-space-sm); flex-wrap: wrap; align-items: center;">
+                <span class="pf-badge pf-badge-primary" style="font-size: var(--pf-font-size-xs); padding: 2px 8px;">Small</span>
+                <span class="pf-badge pf-badge-primary">Regular</span>
+                <span class="pf-badge pf-badge-primary" style="font-size: var(--pf-font-size-lg); padding: 8px 16px;">Large</span>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Badges in Context</h4>
+              <div class="pf-flex" style="gap: var(--pf-space-lg); flex-wrap: wrap; align-items: center;">
+                <div class="pf-flex" style="align-items: center; gap: var(--pf-space-sm);">
+                  <span>Notifications</span>
+                  <span class="pf-badge pf-badge-error">5</span>
+                </div>
+                <div class="pf-flex" style="align-items: center; gap: var(--pf-space-sm);">
+                  <span>Messages</span>
+                  <span class="pf-badge pf-badge-primary">12</span>
+                </div>
+                <div class="pf-flex" style="align-items: center; gap: var(--pf-space-sm);">
+                  <span>Status</span>
+                  <span class="pf-badge pf-badge-success">Online</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cards & Panels -->
+      <section id="cards" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Cards & Panels</h2>
+          
+          <h4 style="margin-bottom: var(--pf-space-md);">Card Variants</h4>
+          <div class="pf-grid pf-grid-3" style="margin-bottom: var(--pf-space-2xl);">
+            <div class="pf-card">
+              <h4>Standard Card</h4>
+              <p style="color: var(--pf-text-secondary);">A basic card with subtle elevation and soft shadows.</p>
+            </div>
+            
+            <div class="pf-card pf-card-elevated">
+              <h4>Elevated Card</h4>
+              <p style="color: var(--pf-text-secondary);">Higher elevation for emphasis and hierarchy.</p>
+            </div>
+            
+            <div class="pf-card pf-card-interactive">
+              <h4>Interactive Card</h4>
+              <p style="color: var(--pf-text-secondary);">Hover me to see the interaction effect!</p>
+            </div>
+          </div>
+
+          <h4 style="margin-bottom: var(--pf-space-md);">Panel with Tape</h4>
+          <div class="pf-panel" style="position: relative; margin-bottom: var(--pf-space-2xl);">
+            <div class="pf-tape pf-tape-top-left"></div>
+            <h4>Taped Panel</h4>
+            <p style="color: var(--pf-text-secondary);">Panels can have decorative tape effects for that authentic scrapbook feel.</p>
+          </div>
+
+          <h4 style="margin-bottom: var(--pf-space-md);">Card with Content</h4>
+          <div class="pf-card" style="max-width: 600px;">
+            <div style="display: flex; align-items: center; gap: var(--pf-space-md); margin-bottom: var(--pf-space-md);">
+              <div style="width: 60px; height: 60px; background: var(--pf-accent-primary); border-radius: var(--pf-radius-lg); display: flex; align-items: center; justify-content: center; font-size: 2rem;">
+                🎨
+              </div>
+              <div>
+                <h4 style="margin: 0;">Design System Card</h4>
+                <p style="margin: 0; color: var(--pf-text-secondary); font-size: var(--pf-font-size-sm);">Complete with header and footer</p>
+              </div>
+            </div>
+            <p style="color: var(--pf-text-secondary); margin-bottom: var(--pf-space-lg);">
+              This card demonstrates how content can be structured with proper spacing, typography, and visual hierarchy within Paper-Fu components.
+            </p>
+            <div class="pf-flex" style="gap: var(--pf-space-sm); justify-content: flex-end;">
+              <button class="pf-button pf-button-secondary pf-button-sm">Cancel</button>
+              <button class="pf-button pf-button-primary pf-button-sm">Confirm</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Paper Stacking -->
+      <section id="stacking" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Paper Stacking</h2>
+          <p style="color: var(--pf-text-secondary); margin-bottom: var(--pf-space-2xl);">
+            The signature Paper-Fu effect—layered sheets with realistic depth.
+          </p>
+
+          <div class="pf-paper-stack pf-paper-stack-3">
+            <div class="pf-paper-sheet">
+              <h3>Layered Papers</h3>
+              <p>This demonstrates the paper stacking effect with three layers creating depth through shadows and slight offsets.</p>
+            </div>
+          </div>
+
+          <div style="margin-top: var(--pf-space-2xl);">
+            <h4 style="margin-bottom: var(--pf-space-md);">Stack Variants</h4>
+            <div class="pf-grid pf-grid-3">
+              <div class="pf-paper-stack pf-paper-stack-2">
+                <div class="pf-paper-sheet">
+                  <h5>2 Layers</h5>
+                  <p style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary);">Subtle depth</p>
+                </div>
+              </div>
+              
+              <div class="pf-paper-stack pf-paper-stack-3">
+                <div class="pf-paper-sheet">
+                  <h5>3 Layers</h5>
+                  <p style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary);">Balanced depth</p>
+                </div>
+              </div>
+              
+              <div class="pf-paper-stack pf-paper-stack-4">
+                <div class="pf-paper-sheet">
+                  <h5>4 Layers</h5>
+                  <p style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary);">Maximum depth</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Micro-Details -->
+      <section id="micro-details" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Micro-Details</h2>
+          <p style="color: var(--pf-text-secondary); margin-bottom: var(--pf-space-2xl);">
+            The obsessive details that bring Paper-Fu to life.
+          </p>
+
+          <h4 style="margin-bottom: var(--pf-space-md);">Sticky Notes</h4>
+          <div class="pf-grid pf-grid-2" style="margin-bottom: var(--pf-space-2xl);">
+            <div class="pf-sticky-note pf-sticky-note-yellow">
+              📝 Yellow sticky note—perfect for reminders and quick annotations!
+            </div>
+            <div class="pf-sticky-note pf-sticky-note-pink">
+              💖 Pink sticky note—warm and friendly for special highlights.
+            </div>
+            <div class="pf-sticky-note pf-sticky-note-blue">
+              🧊 Blue sticky note—cool and calm for technical notes.
+            </div>
+            <div class="pf-sticky-note pf-sticky-note-green">
+              🌿 Green sticky note—fresh and natural for positive feedback.
+            </div>
+          </div>
+
+          <h4 style="margin-bottom: var(--pf-space-md);">Tape Effects</h4>
+          <div class="pf-grid pf-grid-2">
+            <div class="pf-panel" style="position: relative;">
+              <div class="pf-tape pf-tape-top-left"></div>
+              <h5>Top Left Tape</h5>
+              <p style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary);">Classic corner tape</p>
+            </div>
+            
+            <div class="pf-panel" style="position: relative;">
+              <div class="pf-tape pf-tape-top-right"></div>
+              <h5>Top Right Tape</h5>
+              <p style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary);">Opposite corner</p>
+            </div>
+            
+            <div class="pf-panel" style="position: relative;">
+              <div class="pf-tape pf-tape-top-center"></div>
+              <h5>Top Center Tape</h5>
+              <p style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary);">Centered attachment</p>
+            </div>
+            
+            <div class="pf-panel" style="position: relative;">
+              <div class="pf-tape pf-tape-bottom-left"></div>
+              <h5>Bottom Left Tape</h5>
+              <p style="font-size: var(--pf-font-size-sm); color: var(--pf-text-secondary);">Lower corner</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tables -->
+      <section id="tables" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Tables</h2>
+          
+          <div style="overflow-x: auto;">
+            <table style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr style="background: var(--pf-surface-secondary); border-bottom: 2px solid var(--pf-border-color);">
+                  <th style="padding: var(--pf-space-md); text-align: left;">Component</th>
+                  <th style="padding: var(--pf-space-md); text-align: left;">Category</th>
+                  <th style="padding: var(--pf-space-md); text-align: left;">Status</th>
+                  <th style="padding: var(--pf-space-md); text-align: right;">Priority</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid var(--pf-border-subtle);">
+                  <td style="padding: var(--pf-space-md);"><strong>Paper Stacking</strong></td>
+                  <td style="padding: var(--pf-space-md);">Layout</td>
+                  <td style="padding: var(--pf-space-md);"><span class="pf-badge pf-badge-success">Complete</span></td>
+                  <td style="padding: var(--pf-space-md); text-align: right;">High</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--pf-border-subtle);">
+                  <td style="padding: var(--pf-space-md);"><strong>Buttons</strong></td>
+                  <td style="padding: var(--pf-space-md);">Interactive</td>
+                  <td style="padding: var(--pf-space-md);"><span class="pf-badge pf-badge-success">Complete</span></td>
+                  <td style="padding: var(--pf-space-md); text-align: right;">High</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--pf-border-subtle);">
+                  <td style="padding: var(--pf-space-md);"><strong>Forms</strong></td>
+                  <td style="padding: var(--pf-space-md);">Input</td>
+                  <td style="padding: var(--pf-space-md);"><span class="pf-badge pf-badge-success">Complete</span></td>
+                  <td style="padding: var(--pf-space-md); text-align: right;">High</td>
+                </tr>
+                <tr style="border-bottom: 1px solid var(--pf-border-subtle);">
+                  <td style="padding: var(--pf-space-md);"><strong>Sticky Notes</strong></td>
+                  <td style="padding: var(--pf-space-md);">Micro-Detail</td>
+                  <td style="padding: var(--pf-space-md);"><span class="pf-badge pf-badge-success">Complete</span></td>
+                  <td style="padding: var(--pf-space-md); text-align: right;">Medium</td>
+                </tr>
+                <tr>
+                  <td style="padding: var(--pf-space-md);"><strong>Themes</strong></td>
+                  <td style="padding: var(--pf-space-md);">Visual</td>
+                  <td style="padding: var(--pf-space-md);"><span class="pf-badge pf-badge-info">10 Themes</span></td>
+                  <td style="padding: var(--pf-space-md); text-align: right;">High</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="margin-top: var(--pf-space-2xl);">
+            <h4 style="margin-bottom: var(--pf-space-md);">Striped Table</h4>
+            <table style="width: 100%; border-collapse: collapse;">
+              <thead>
+                <tr style="background: var(--pf-surface-secondary);">
+                  <th style="padding: var(--pf-space-md); text-align: left;">Theme</th>
+                  <th style="padding: var(--pf-space-md); text-align: left;">Description</th>
+                  <th style="padding: var(--pf-space-md); text-align: left;">Mood</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background: var(--pf-surface-primary);">
+                  <td style="padding: var(--pf-space-md);"><strong>Light</strong></td>
+                  <td style="padding: var(--pf-space-md);">Clean & Modern</td>
+                  <td style="padding: var(--pf-space-md);">Professional</td>
+                </tr>
+                <tr style="background: var(--pf-surface-secondary);">
+                  <td style="padding: var(--pf-space-md);"><strong>Newsprint</strong></td>
+                  <td style="padding: var(--pf-space-md);">Editorial Ink</td>
+                  <td style="padding: var(--pf-space-md);">Classic</td>
+                </tr>
+                <tr style="background: var(--pf-surface-primary);">
+                  <td style="padding: var(--pf-space-md);"><strong>Blueprint</strong></td>
+                  <td style="padding: var(--pf-space-md);">Technical Drawing</td>
+                  <td style="padding: var(--pf-space-md);">Precision</td>
+                </tr>
+                <tr style="background: var(--pf-surface-secondary);">
+                  <td style="padding: var(--pf-space-md);"><strong>Vintage</strong></td>
+                  <td style="padding: var(--pf-space-md);">Aged Parchment</td>
+                  <td style="padding: var(--pf-space-md);">Nostalgic</td>
+                </tr>
+                <tr style="background: var(--pf-surface-primary);">
+                  <td style="padding: var(--pf-space-md);"><strong>Terminal</strong></td>
+                  <td style="padding: var(--pf-space-md);">Code Editor Dark</td>
+                  <td style="padding: var(--pf-space-md);">Technical</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Progress & Meters -->
+      <section id="progress" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Progress Bars & Meters</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--pf-space-2xl);">
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Progress Bars</h4>
+              <div style="display: flex; flex-direction: column; gap: var(--pf-space-lg);">
+                <div>
+                  <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Loading: 25%</label>
+                  <progress value="25" max="100" style="width: 100%; height: 24px;"></progress>
+                </div>
+                
+                <div>
+                  <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Progress: 75%</label>
+                  <progress value="75" max="100" style="width: 100%; height: 24px;"></progress>
+                </div>
+                
+                <div>
+                  <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Complete: 100%</label>
+                  <progress value="100" max="100" style="width: 100%; height: 24px;"></progress>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Meters</h4>
+              <div style="display: flex; flex-direction: column; gap: var(--pf-space-lg);">
+                <div>
+                  <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Storage Used: 6/10 GB</label>
+                  <meter value="6" min="0" max="10" style="width: 100%; height: 24px;"></meter>
+                </div>
+                
+                <div>
+                  <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Battery Low: 2/10</label>
+                  <meter value="2" min="0" max="10" low="3" high="7" optimum="9" style="width: 100%; height: 24px;"></meter>
+                </div>
+                
+                <div>
+                  <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Performance High: 9/10</label>
+                  <meter value="9" min="0" max="10" low="3" high="7" optimum="9" style="width: 100%; height: 24px;"></meter>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accordion -->
+      <section id="accordion" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Accordions (Details/Summary)</h2>
+          
+          <details style="margin-bottom: var(--pf-space-md); padding: var(--pf-space-md); background: var(--pf-surface-secondary); border-radius: var(--pf-radius-md);">
+            <summary style="cursor: pointer; font-weight: 600; padding: var(--pf-space-sm);">What is Paper-Fu?</summary>
+            <p style="margin-top: var(--pf-space-md); padding-left: var(--pf-space-md); color: var(--pf-text-secondary);">
+              Paper-Fu is a flat, minimalistic, layered, and softly shaded design methodology defined by obsessive micro-detail intentionality. It brings the tactile feel of paper crafts to digital interfaces.
+            </p>
+          </details>
+          
+          <details style="margin-bottom: var(--pf-space-md); padding: var(--pf-space-md); background: var(--pf-surface-secondary); border-radius: var(--pf-radius-md);">
+            <summary style="cursor: pointer; font-weight: 600; padding: var(--pf-space-sm);">How many themes are available?</summary>
+            <p style="margin-top: var(--pf-space-md); padding-left: var(--pf-space-md); color: var(--pf-text-secondary);">
+              Paper-Fu includes 10 beautiful themes: Light, Newsprint, Dark, Zen Garden, Autumn Cabin, Neon Nights, True Dark, Blueprint, Vintage, and Terminal.
+            </p>
+          </details>
+          
+          <details style="margin-bottom: var(--pf-space-md); padding: var(--pf-space-md); background: var(--pf-surface-secondary); border-radius: var(--pf-radius-md);">
+            <summary style="cursor: pointer; font-weight: 600; padding: var(--pf-space-sm);">Can I customize the shadow depth?</summary>
+            <p style="margin-top: var(--pf-space-md); padding-left: var(--pf-space-md); color: var(--pf-text-secondary);">
+              Yes! Use the Layer Depth Controller to adjust shadow intensity from 0.5x to 2.0x in real-time. Perfect for fine-tuning the depth perception to match your design needs.
+            </p>
+          </details>
+          
+          <details open style="margin-bottom: var(--pf-space-md); padding: var(--pf-space-md); background: var(--pf-surface-secondary); border-radius: var(--pf-radius-md);">
+            <summary style="cursor: pointer; font-weight: 600; padding: var(--pf-space-sm);">What makes Paper-Fu different?</summary>
+            <p style="margin-top: var(--pf-space-md); padding-left: var(--pf-space-md); color: var(--pf-text-secondary);">
+              Paper-Fu finds the middle path between skeuomorphism and flat design. It's not about recreating reality, but about creating depth through intentional layering, soft shadows, and micro-details that feel handcrafted yet modern.
+            </p>
+          </details>
+        </div>
+      </section>
+
+      <!-- Form Sections -->
+      <section id="forms-text" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Text Inputs</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--pf-space-lg); max-width: 600px;">
+            <div>
+              <label for="text-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Text Input</label>
+              <input type="text" id="text-input" placeholder="Enter text..." style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="email-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Email Input</label>
+              <input type="email" id="email-input" placeholder="email@example.com" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="password-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Password Input</label>
+              <input type="password" id="password-input" placeholder="Enter password..." style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="search-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Search Input</label>
+              <input type="search" id="search-input" placeholder="Search..." style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="url-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">URL Input</label>
+              <input type="url" id="url-input" placeholder="https://example.com" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="tel-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Telephone Input</label>
+              <input type="tel" id="tel-input" placeholder="(555) 123-4567" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="textarea" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Textarea</label>
+              <textarea id="textarea" rows="4" placeholder="Enter multiple lines of text..." style="width: 100%;"></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="forms-number" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Number & Date Inputs</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--pf-space-lg); max-width: 600px;">
+            <div>
+              <label for="number-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Number Input</label>
+              <input type="number" id="number-input" min="0" max="100" value="50" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="range-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Range Slider</label>
+              <input type="range" id="range-input" min="0" max="100" value="50" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="date-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Date Input</label>
+              <input type="date" id="date-input" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="time-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Time Input</label>
+              <input type="time" id="time-input" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="datetime-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Datetime-Local Input</label>
+              <input type="datetime-local" id="datetime-input" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="month-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Month Input</label>
+              <input type="month" id="month-input" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label for="week-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Week Input</label>
+              <input type="week" id="week-input" style="width: 100%;">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="forms-select" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Select & Options</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--pf-space-lg); max-width: 600px;">
+            <div>
+              <label for="select-single" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Single Select</label>
+              <select id="select-single" style="width: 100%;">
+                <option>Choose a theme...</option>
+                <option>Light Theme</option>
+                <option>Newsprint Theme</option>
+                <option>Dark Theme</option>
+                <option>Zen Garden</option>
+                <option>Autumn Cabin</option>
+                <option>Neon Nights</option>
+                <option>True Dark</option>
+                <option>Blueprint</option>
+                <option>Vintage</option>
+                <option>Terminal</option>
+              </select>
+            </div>
+            
+            <div>
+              <label for="select-multiple" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Multiple Select</label>
+              <select id="select-multiple" multiple size="6" style="width: 100%;">
+                <option>Component 1</option>
+                <option>Component 2</option>
+                <option>Component 3</option>
+                <option>Component 4</option>
+                <option>Component 5</option>
+                <option>Component 6</option>
+              </select>
+            </div>
+            
+            <div>
+              <label for="datalist-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Datalist Input</label>
+              <input list="themes" id="datalist-input" placeholder="Type to search themes..." style="width: 100%;">
+              <datalist id="themes">
+                <option value="Light">
+                <option value="Newsprint">
+                <option value="Dark">
+                <option value="Zen Garden">
+                <option value="Autumn Cabin">
+                <option value="Neon Nights">
+                <option value="True Dark">
+                <option value="Blueprint">
+                <option value="Vintage">
+                <option value="Terminal">
+              </datalist>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="forms-checkbox" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Checkboxes & Radio Buttons</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--pf-space-2xl); max-width: 600px;">
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Checkboxes</h4>
+              <div style="display: flex; flex-direction: column; gap: var(--pf-space-sm);">
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="checkbox" checked>
+                  <span>Enable paper stacking</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="checkbox">
+                  <span>Show tape effects</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="checkbox" checked>
+                  <span>Apply soft shadows</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="checkbox" disabled>
+                  <span>Disabled option</span>
+                </label>
+              </div>
+            </div>
+            
+            <div>
+              <h4 style="margin-bottom: var(--pf-space-md);">Radio Buttons</h4>
+              <div style="display: flex; flex-direction: column; gap: var(--pf-space-sm);">
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="radio" name="theme-choice" value="light" checked>
+                  <span>Light Theme</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="radio" name="theme-choice" value="dark">
+                  <span>Dark Theme</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="radio" name="theme-choice" value="zen">
+                  <span>Zen Garden</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                  <input type="radio" name="theme-choice" value="disabled" disabled>
+                  <span>Disabled option</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="forms-other" class="component-section" style="margin-bottom: var(--pf-space-3xl);">
+        <div class="pf-panel">
+          <h2 style="margin-bottom: var(--pf-space-xl);">Other Input Types</h2>
+          
+          <div style="display: flex; flex-direction: column; gap: var(--pf-space-lg); max-width: 600px;">
+            <div>
+              <label for="color-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Color Picker</label>
+              <input type="color" id="color-input" value="#3b82f6" style="width: 100px; height: 50px; cursor: pointer;">
+            </div>
+            
+            <div>
+              <label for="file-input" style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">File Upload</label>
+              <input type="file" id="file-input" style="width: 100%;">
+            </div>
+            
+            <div>
+              <label style="display: block; margin-bottom: var(--pf-space-sm); font-weight: 500;">Toggle Switch (Checkbox styled)</label>
+              <label style="display: inline-flex; align-items: center; gap: var(--pf-space-sm); cursor: pointer;">
+                <input type="checkbox" checked style="width: 50px; height: 26px;">
+                <span>Enable feature</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="pf-section" style="padding: var(--pf-space-2xl) 0; border-top: 1px solid var(--pf-border-subtle); background: var(--pf-bg-secondary);">
+    <div class="pf-container">
+      <div class="pf-text-center">
+        <p style="color: var(--pf-text-secondary); margin-bottom: var(--pf-space-sm);">
+          <a href="index.html" style="font-weight: 600;">← Back to Manifesto</a>
+        </p>
+        <p style="color: var(--pf-text-tertiary); font-size: var(--pf-font-size-sm); margin: 0;">
+          Paper-Fu Component Library
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/theme-switcher-enhanced.js"></script>
+  
+  <!-- Sidebar navigation highlight -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sidebarLinks = document.querySelectorAll('.component-nav a');
+      const sections = document.querySelectorAll('.component-section');
+      
+      function updateActiveLink() {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          if (window.pageYOffset >= sectionTop - 150) {
+            current = section.getAttribute('id');
+          }
+        });
+        
+        sidebarLinks.forEach(link => {
+          link.style.background = '';
+          link.style.color = '';
+          if (link.getAttribute('href') === `#${current}`) {
+            link.style.background = 'var(--pf-surface-secondary)';
+            link.style.color = 'var(--pf-accent-primary)';
+          }
+        });
+      }
+      
+      window.addEventListener('scroll', updateActiveLink);
+      updateActiveLink();
+      
+      // Mobile nav toggle
+      const toggle = document.querySelector('.pf-nav-toggle');
+      const links = document.querySelector('.pf-nav-links');
+      
+      if (toggle && links) {
+        toggle.addEventListener('click', () => {
+          links.classList.toggle('open');
+          toggle.textContent = links.classList.contains('open') ? '✕' : '☰';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
